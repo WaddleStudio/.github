@@ -44,11 +44,11 @@ Answers one question that navigation apps do not: **when a new rail line opens, 
 
 ### ⭐ [Review Trust Analyzer](https://github.com/WaddleStudio/review-trust-analyzer)
 
-Scores the credibility of Google Maps reviews. Rules and a machine learning model score each review, and a local LLM judges the borderline cases. Those cases then go to a human labeling queue.
+Scores the credibility of Google Maps reviews. Rules and multilingual text embeddings score each review, and a local LLM judges the borderline cases. Those cases go to a human labeling queue, which feeds a training pipeline for a machine learning scorer.
 
 `Python` `FastAPI` `scikit-learn` `Sentence-Transformers` `Qwen3 via Ollama`
 
-**Status:** Working prototype. Evaluation so far uses synthetic data.
+**Status:** Working prototype. The repo does not include the trained model the app loads, so a fresh setup scores without it. The published evaluation uses synthetic data.
 
 ### 🔗 [Knoty](https://github.com/WaddleStudio/knoty)
 
@@ -83,4 +83,4 @@ Development stopped in September 2026, and its promotion data is no longer updat
 
 ## How we work
 
-Project specs and architecture notes live in [fleet-command](https://github.com/WaddleStudio/fleet-command), including ideas that have not been built yet.
+Specs come before code. [fleet-command](https://github.com/WaddleStudio/fleet-command) holds many of them, along with architecture notes and ideas that have not been built yet.
