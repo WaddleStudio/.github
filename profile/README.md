@@ -44,11 +44,11 @@ Answers one question that navigation apps do not: **when a new rail line opens, 
 
 ### ⭐ [Review Trust Analyzer](https://github.com/WaddleStudio/review-trust-analyzer)
 
-Scores the credibility of Google Maps reviews. Rules and multilingual text embeddings score each review, and a local LLM judges the borderline cases. Those cases go to a human labeling queue, which feeds a training pipeline for a machine learning scorer.
+Scores the credibility of Google Maps reviews. Rules, multilingual text embeddings, and a machine learning model score each review, and a local LLM judges the borderline cases. Those cases go to a human labeling queue, which feeds the training pipeline.
 
 `Python` `FastAPI` `scikit-learn` `Sentence-Transformers` `Qwen3 via Ollama`
 
-**Status:** Working prototype. The repo does not include the trained model the app loads, so a fresh setup scores without it. The published evaluation uses synthetic data.
+**Status:** Working prototype. The bundled model is a baseline, trained and evaluated on synthetic data.
 
 ### 🔗 [Knoty](https://github.com/WaddleStudio/knoty)
 
