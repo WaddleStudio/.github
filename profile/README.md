@@ -1,68 +1,52 @@
 # Waddle Studio 🐧
 
-Small steps, steady shipping. Building commercially-focused software products for the Taiwan market.
+Small steps, steady shipping. An independent studio building data and AI software around everyday decisions in Taiwan.
 
-API-first architecture · Deterministic over probabilistic · Ship specs before code
-
----
-
-## Products
-
-**💳 CardSense** — Deterministic credit card recommendation API for Taiwan. Rule-based engine with auditable decisions. No LLM in the request path.
-`cardsense-contracts` · `cardsense-extractor` · `cardsense-api`
-
-**⭐ RTA (Review Trust Analyzer)** — AI-powered credibility scoring for Google Maps reviews. Hybrid pipeline: rules + embeddings + LLM reasoning.
-`review-trust-analyzer`
-
-**🌱 SEEDCRAFT 種子工藝** — AI family education platform on LINE. Original IP with six natural elements growth system.
-`seedcraft`
-
-**📰 TechTrend Briefing** — B2B tech intelligence newsletter for engineering leaders. NotebookLM-powered content pipeline.
-`techtrend`
-
-**🍽️ GoDine（搞定）** — AI dining recommendations for Taiwan. Context-aware, personalized, not a random spinner.
-`godine`
-
-**🧊 FridgeManager** — Household ingredient management with expiry alerts and AI recipe suggestions.
-`fridgemanager`
-
-**🔗 Knoty** — Privacy-first social relationship graph tool for university students.
-`knoty`
+API-first architecture · Explainable results · Specs before code
 
 ---
 
-## Infrastructure
+## Projects
 
-| Repo | Purpose |
-|------|---------|
-| `fleet-command` | Spec library — all project specifications, architecture docs, and knowledge base sources |
-| `fleetbot` | Discord bot for fleet-command operations (deployed on Railway) |
+### ⭐ [Review Trust Analyzer](https://github.com/WaddleStudio/review-trust-analyzer)
 
-Agent orchestration (unnamed) is an architectural concept spanning FleetBot + Notion cron jobs + MCP integrations, not a standalone repo.
+Scores the credibility of Google Maps reviews. Rules and a machine learning model score each review, and a local LLM judges the borderline cases. Those cases then go to a human labeling queue.
 
----
+`Python` `FastAPI` `scikit-learn` `Sentence-Transformers` `Qwen3 via Ollama`
 
-## Tech Stack
+**Status:** Working prototype. Evaluation so far uses synthetic data.
 
-**Languages:** TypeScript · Python · Java 21
-**Frameworks:** Next.js · FastAPI · Spring Boot 4 · LINE Bot SDK
-**Data:** PostgreSQL (Supabase) · pgvector · Drizzle / SQLAlchemy / Spring Data JPA
-**AI/ML:** Claude · Gemini · Ollama + Qwen · Cohere Embed
-**Deploy:** Vercel · Railway
-**Automation:** n8n · Discord bots · NotebookLM
+### 🔗 [Knoty](https://github.com/WaddleStudio/knoty)
 
----
+A relationship graph for university students, with an interactive force-directed view and path search across connections.
 
-## Cross-Product Integration
+`TypeScript` `Next.js` `D3.js` `Supabase`
 
-```
-GoDine → CardSense       Restaurant pick → best payment card
-GoDine → RTA             Restaurant pick → review trust verification
-FridgeManager → GoDine   Expiring ingredients → what to cook tonight
-FridgeManager → CardSense Grocery list → best supermarket card
-SEEDCRAFT → RTA           Cram school → parent review credibility
-```
+**Status:** Technical validation. The AI features are designed but not built yet.
+
+### 🏠 [Rent Radar](https://github.com/WaddleStudio/rent-radar)
+
+A personal tool that checks 591 for new rental listings, filters them by price, size, and metro distance, and sends matches to LINE and Discord.
+
+`Python` `Supabase` `Playwright` `LINE Messaging API`
 
 ---
 
-*All projects target commercialization. Specs live in `fleet-command` — code follows spec.*
+## Portfolio: CardSense
+
+A deterministic credit card recommendation platform for Taiwan. It collects promotions from five banks, normalizes them into a shared schema, and ranks cards with explainable, traceable results. There is no LLM in the request path.
+
+Development stopped in September 2026, and its promotion data is no longer updated. The code stays public as an engineering reference, and the [archive decision](https://github.com/WaddleStudio/cardsense-api/blob/master/ARCHIVED.md) explains what was built and why it stopped.
+
+| Repo | Role | Stack |
+|------|------|-------|
+| [cardsense-api](https://github.com/WaddleStudio/cardsense-api) | Recommendation engine and REST API | Java 21, Spring Boot |
+| [cardsense-extractor](https://github.com/WaddleStudio/cardsense-extractor) | Bank promotion extraction and normalization | Python, Pydantic, Playwright |
+| [cardsense-contracts](https://github.com/WaddleStudio/cardsense-contracts) | Shared schemas and taxonomy | JSON Schema |
+| [cardsense-web](https://github.com/WaddleStudio/cardsense-web) | Calculator and card catalog | React 19, TypeScript, Vite |
+
+---
+
+## How we work
+
+Project specs and architecture notes live in [fleet-command](https://github.com/WaddleStudio/fleet-command), including ideas that have not been built yet.
