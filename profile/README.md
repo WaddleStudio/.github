@@ -8,6 +8,40 @@ API-first architecture · Explainable results · Specs before code
 
 ## Projects
 
+### 🗺️ Taiwan Spatial Intelligence
+
+Answers one question that navigation apps do not: **when a new rail line opens, how many minutes will my commute change?** It compares the same trip before and after an unopened line, using its own door-to-door commute engine for northern Taiwan.
+
+**[Try the public demo](https://taiwan-metro-before-after.onrender.com/)** (recorded results, no login, in Chinese). The full app is in private testing and the source code is private.
+
+**Rail opening impact**
+- Before and after comparison between any two points, across nine what-if scenarios: the Wanda, Circular, Xizhi-Donghu, and Keelung lines, and the Sanying Line extension to Bade.
+- Benefit maps showing which parts of Taipei, New Taipei, and Keelung would reach 24 work locations at least five minutes faster, and where transit would stop being slower than driving or riding a scooter.
+- Benefit maps for Taoyuan and Yilan, covering the Sanying extension, the Taoyuan Green Line, and the high-speed rail extension.
+- Corridor analysis that tests the nine scenarios against 10 busy morning commutes that need transfers or detours.
+- A catalog of rail projects across Taiwan, partly complete, with official sources, target-date timelines, and delay flags.
+
+**Commute engine**
+- Three ways to plan: leave now, leave at a set time, or arrive by a set time. Arrive-by also checks whether you would still be on time after missing the first metro or finding no YouBike.
+- Combines metro, light rail, airport metro, Taiwan Railway, city buses, intercity coaches, YouBike, and walking. Bus coverage is limited to routes with reliable travel times.
+- Live inputs where available: bus arrivals, train delays, and YouBike stock, plus estimated odds of finding a bike or an empty dock on arrival at Taipei stations.
+- Search by address, landmark, shop name, coordinates, map pin, or current location.
+
+**Trip details**
+- Suggested metro car for the nearest exit or transfer, and an experimental live view of how crowded each car is.
+- Rain and weather at YouBike stations, and how much of a walk is sheltered.
+- Fares, and a 30-day comparison of commuter passes against paying per trip.
+- Trip recording that compares each predicted step with what actually happened.
+
+**How results are checked**
+- Every result is labeled as a timetable, live data, a past observation, a model estimate, or an assumption. When data is missing, the app says so and does not guess.
+- Metro and bus searches are tested against separate, independent implementations.
+- Assumptions for unopened lines are adjusted using a review of six lines that have already opened.
+
+`Python` `FastAPI` `JavaScript` `OSRM` `OpenStreetMap` `Supabase`
+
+**Status:** Active development. Before and after times are what-if estimates, not official forecasts.
+
 ### ⭐ [Review Trust Analyzer](https://github.com/WaddleStudio/review-trust-analyzer)
 
 Scores the credibility of Google Maps reviews. Rules and a machine learning model score each review, and a local LLM judges the borderline cases. Those cases then go to a human labeling queue.
